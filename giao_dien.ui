@@ -1,0 +1,853 @@
+<?xml version="1.0" ?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1280</width>
+    <height>720</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1280</width>
+    <height>720</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Hệ thống điều khiển và giám sát</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">* { font-family: "Segoe UI", "Open Sans", Arial; color: #17233b; }
+#centralwidget { background: #e9edf3; }
+#thanhDau, #thanhChan { background: #12294f; }
+#thanhDau QLabel, #thanhChan QLabel { color: white; }
+#thePhong, #theDieuKhien, #theNhietDo, #theDoAm, #theGas, #theDoThiNhietDo, #theDoThiGas { background: white; border: 1px solid #d5dce6; border-radius: 10px; }
+#theTB1, #theTB2, #theTB3, #theTB4 { background: #f6f8fb; border: 1px solid #d5dce6; border-radius: 8px; }
+#theTB1[bat="true"], #theTB2[bat="true"], #theTB3[bat="true"], #theTB4[bat="true"] { background: #f0f9f4; border: 1px solid #9fd6b7; }
+#nhomCheDo { background: #e6ebf2; border-radius: 7px; }
+#btnBangTay, #btnTuDong { background: transparent; border: none; border-radius: 5px; font-size: 14px; color: #44516a; }
+#btnBangTay:checked, #btnTuDong:checked { background: #1f5fb8; color: white; font-weight: bold; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QFrame" name="thanhDau">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>1280</width>
+      <height>64</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="lblLogo">
+     <property name="geometry">
+      <rect>
+       <x>14</x>
+       <y>7</y>
+       <width>54</width>
+       <height>50</height>
+      </rect>
+     </property>
+     <property name="pixmap">
+      <pixmap resource="anh.qrc">:/anh/logo.png</pixmap>
+     </property>
+     <property name="scaledContents">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lblTieuDe">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>8</y>
+       <width>760</width>
+       <height>28</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 21px; font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>HỆ THỐNG ĐIỀU KHIỂN VÀ GIÁM SÁT</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lblPhu">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>35</y>
+       <width>700</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 14px; font-weight: normal; color: #c3d0e6;</string>
+     </property>
+     <property name="text">
+      <string>HCM-UTE  |  Phòng khách</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lblGio">
+     <property name="geometry">
+      <rect>
+       <x>1064</x>
+       <y>8</y>
+       <width>200</width>
+       <height>28</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 21px; font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>00:00:00</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lblNgay">
+     <property name="geometry">
+      <rect>
+       <x>964</x>
+       <y>35</y>
+       <width>300</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 14px; font-weight: normal; color: #c3d0e6;</string>
+     </property>
+     <property name="text">
+      <string>Thứ Hai, 01/01/2026</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="thePhong">
+    <property name="geometry">
+     <rect>
+      <x>14</x>
+      <y>76</y>
+      <width>642</width>
+      <height>374</height>
+     </rect>
+    </property>
+    <widget class="CanPhong" name="canPhong">
+     <property name="geometry">
+      <rect>
+       <x>1</x>
+       <y>1</y>
+       <width>640</width>
+       <height>372</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="theDieuKhien">
+    <property name="geometry">
+     <rect>
+      <x>14</x>
+      <y>460</y>
+      <width>642</width>
+      <height>216</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="lblDieuKhien">
+     <property name="geometry">
+      <rect>
+       <x>16</x>
+       <y>10</y>
+       <width>260</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 16px; font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>Điều khiển thiết bị</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QFrame" name="nhomCheDo">
+     <property name="geometry">
+      <rect>
+       <x>426</x>
+       <y>9</y>
+       <width>202</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <widget class="QPushButton" name="btnBangTay">
+      <property name="geometry">
+       <rect>
+        <x>3</x>
+        <y>3</y>
+        <width>98</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="cursor">
+       <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="text">
+       <string>Bằng tay</string>
+      </property>
+      <property name="checkable">
+       <bool>true</bool>
+      </property>
+      <property name="checked">
+       <bool>true</bool>
+      </property>
+      <property name="autoExclusive">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnTuDong">
+      <property name="geometry">
+       <rect>
+        <x>101</x>
+        <y>3</y>
+        <width>98</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="cursor">
+       <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="text">
+       <string>Tự động</string>
+      </property>
+      <property name="checkable">
+       <bool>true</bool>
+      </property>
+      <property name="checked">
+       <bool>false</bool>
+      </property>
+      <property name="autoExclusive">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="theTB1">
+     <property name="geometry">
+      <rect>
+       <x>14</x>
+       <y>52</y>
+       <width>148</width>
+       <height>150</height>
+      </rect>
+     </property>
+     <widget class="BieuTuong" name="bieuTuong1">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>12</y>
+        <width>40</width>
+        <height>40</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="tenTB1">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>56</y>
+        <width>134</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 15px; font-weight: bold;</string>
+      </property>
+      <property name="text">
+       <string>Đèn</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="ttTB1">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>78</y>
+        <width>134</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 13px; font-weight: normal;</string>
+      </property>
+      <property name="text">
+       <string>Đang tắt</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="CongTac" name="congTac1">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>106</y>
+        <width>76</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="cursor">
+       <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="text">
+       <string>ON/OFF</string>
+      </property>
+      <property name="checkable">
+       <bool>true</bool>
+      </property>
+      <property name="checked">
+       <bool>false</bool>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="theTB2">
+     <property name="geometry">
+      <rect>
+       <x>169</x>
+       <y>52</y>
+       <width>148</width>
+       <height>150</height>
+      </rect>
+     </property>
+     <widget class="BieuTuong" name="bieuTuong2">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>12</y>
+        <width>40</width>
+        <height>40</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="tenTB2">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>56</y>
+        <width>134</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 15px; font-weight: bold;</string>
+      </property>
+      <property name="text">
+       <string>Máy lạnh</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="ttTB2">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>78</y>
+        <width>134</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 13px; font-weight: normal;</string>
+      </property>
+      <property name="text">
+       <string>Đang tắt</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="CongTac" name="congTac2">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>106</y>
+        <width>76</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="cursor">
+       <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="text">
+       <string>ON/OFF</string>
+      </property>
+      <property name="checkable">
+       <bool>true</bool>
+      </property>
+      <property name="checked">
+       <bool>false</bool>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="theTB3">
+     <property name="geometry">
+      <rect>
+       <x>324</x>
+       <y>52</y>
+       <width>148</width>
+       <height>150</height>
+      </rect>
+     </property>
+     <widget class="BieuTuong" name="bieuTuong3">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>12</y>
+        <width>40</width>
+        <height>40</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="tenTB3">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>56</y>
+        <width>134</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 15px; font-weight: bold;</string>
+      </property>
+      <property name="text">
+       <string>Máy phun sương</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="ttTB3">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>78</y>
+        <width>134</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 13px; font-weight: normal;</string>
+      </property>
+      <property name="text">
+       <string>Đang tắt</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="CongTac" name="congTac3">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>106</y>
+        <width>76</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="cursor">
+       <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="text">
+       <string>ON/OFF</string>
+      </property>
+      <property name="checkable">
+       <bool>true</bool>
+      </property>
+      <property name="checked">
+       <bool>false</bool>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="theTB4">
+     <property name="geometry">
+      <rect>
+       <x>479</x>
+       <y>52</y>
+       <width>148</width>
+       <height>150</height>
+      </rect>
+     </property>
+     <widget class="BieuTuong" name="bieuTuong4">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>12</y>
+        <width>40</width>
+        <height>40</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="tenTB4">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>56</y>
+        <width>134</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 15px; font-weight: bold;</string>
+      </property>
+      <property name="text">
+       <string>Còi báo động</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="ttTB4">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>78</y>
+        <width>134</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 13px; font-weight: normal;</string>
+      </property>
+      <property name="text">
+       <string>Đang tắt</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="CongTac" name="congTac4">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>106</y>
+        <width>76</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="cursor">
+       <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="text">
+       <string>ON/OFF</string>
+      </property>
+      <property name="checkable">
+       <bool>true</bool>
+      </property>
+      <property name="checked">
+       <bool>false</bool>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="theNhietDo">
+    <property name="geometry">
+     <rect>
+      <x>668</x>
+      <y>76</y>
+      <width>196</width>
+      <height>178</height>
+     </rect>
+    </property>
+    <widget class="DongHo" name="dongHoNhietDo">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>196</width>
+       <height>178</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="theDoAm">
+    <property name="geometry">
+     <rect>
+      <x>869</x>
+      <y>76</y>
+      <width>196</width>
+      <height>178</height>
+     </rect>
+    </property>
+    <widget class="DongHo" name="dongHoDoAm">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>196</width>
+       <height>178</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="theGas">
+    <property name="geometry">
+     <rect>
+      <x>1070</x>
+      <y>76</y>
+      <width>196</width>
+      <height>178</height>
+     </rect>
+    </property>
+    <widget class="DongHo" name="dongHoGas">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>196</width>
+       <height>178</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="theDoThiNhietDo">
+    <property name="geometry">
+     <rect>
+      <x>668</x>
+      <y>264</y>
+      <width>598</width>
+      <height>201</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="lblDoThiNhietDo">
+     <property name="geometry">
+      <rect>
+       <x>16</x>
+       <y>8</y>
+       <width>190</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 16px; font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>Nhiệt độ (°C)</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="chuThichNhietDo">
+     <property name="geometry">
+      <rect>
+       <x>200</x>
+       <y>8</y>
+       <width>382</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 13px; font-weight: normal; color: #44516a;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QWidget" name="khungNhietDo">
+     <property name="geometry">
+      <rect>
+       <x>8</x>
+       <y>34</y>
+       <width>582</width>
+       <height>160</height>
+      </rect>
+     </property>
+     <layout class="QVBoxLayout" name="layoutNhietDo">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+     </layout>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="theDoThiGas">
+    <property name="geometry">
+     <rect>
+      <x>668</x>
+      <y>475</y>
+      <width>598</width>
+      <height>201</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="lblDoThiGas">
+     <property name="geometry">
+      <rect>
+       <x>16</x>
+       <y>8</y>
+       <width>190</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 16px; font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>Khí gas (ppm)</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="chuThichGas">
+     <property name="geometry">
+      <rect>
+       <x>200</x>
+       <y>8</y>
+       <width>382</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 13px; font-weight: normal; color: #44516a;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QWidget" name="khungGas">
+     <property name="geometry">
+      <rect>
+       <x>8</x>
+       <y>34</y>
+       <width>582</width>
+       <height>160</height>
+      </rect>
+     </property>
+     <layout class="QVBoxLayout" name="layoutGas">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+     </layout>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="thanhChan">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>688</y>
+      <width>1280</width>
+      <height>32</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="lblNhatKy">
+     <property name="geometry">
+      <rect>
+       <x>16</x>
+       <y>0</y>
+       <width>640</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 14px; font-weight: normal;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lblChanTrang">
+     <property name="geometry">
+      <rect>
+       <x>664</x>
+       <y>0</y>
+       <width>600</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 14px; font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>Nguyễn Thị Kim Cương - 23161238</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>CanPhong</class>
+   <extends>QWidget</extends>
+   <header>thanh_phan</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>DongHo</class>
+   <extends>QWidget</extends>
+   <header>thanh_phan</header>
+  </customwidget>
+  <customwidget>
+   <class>BieuTuong</class>
+   <extends>QWidget</extends>
+   <header>thanh_phan</header>
+  </customwidget>
+  <customwidget>
+   <class>CongTac</class>
+   <extends>QPushButton</extends>
+   <header>thanh_phan</header>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="anh.qrc"/>
+ </resources>
+ <connections/>
+</ui>

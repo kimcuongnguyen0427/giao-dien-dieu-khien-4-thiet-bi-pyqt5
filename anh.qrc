@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/">
+    <file>anh/logo.png</file>
+  </qresource>
+</RCC>
